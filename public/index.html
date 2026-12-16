@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4a2e20">
+  <meta name="description" content="St. Joseph's Sr. Sec. School, Raipur — Student Council Election.">
+  <title>St. Joseph's Sr. Sec. School | Student Council Election</title>
+  <style>
+    :root{
+      --brown-950:#2d1b13;--brown-900:#3b2419;--brown-800:#4a2e20;--brown-700:#65432f;
+      --brown-600:#80583d;--brown-500:#9a7051;--brown-200:#e8d8c9;--brown-100:#f4ece4;
+      --paper:#f8f5f1;--white:#fffdfa;--ink:#30231c;--muted:#806f63;--line:#e8ded4;
+      --green:#28724f;--red:#a33e35;--shadow:0 12px 34px rgba(67,42,26,.09);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(circle at 8% 18%,#f2e7dc 0,transparent 28%),radial-gradient(circle at 94% 50%,#efe3d7 0,transparent 25%),var(--paper);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,input,textarea,select{font:inherit}button{cursor:pointer}
+    .top{position:relative;overflow:hidden;background:linear-gradient(125deg,var(--brown-950),var(--brown-800) 58%,#79543a);color:#fff}
+    .top:before,.top:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.08);border-radius:50%;pointer-events:none}
+    .top:before{width:420px;height:420px;right:-130px;top:-250px}.top:after{width:300px;height:300px;right:100px;bottom:-245px}
+    .nav{position:relative;z-index:1;max-width:1120px;margin:auto;padding:17px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .brand-logo{width:54px;height:54px;object-fit:contain;border-radius:13px;background:#fffaf4;padding:4px;box-shadow:0 5px 15px #1c0f0a55;animation:logoFloat 4s ease-in-out infinite}
+    .brand-name{font-weight:900;font-size:clamp(13px,2.1vw,17px);letter-spacing:.035em;line-height:1.25}
+    .brand-sub{display:block;font-size:11px;color:#e4d3c4;font-weight:650;letter-spacing:.13em;margin-top:4px}
+    .admin-link,.outline{border:1px solid #cbb8a7;background:transparent;color:inherit;border-radius:10px;padding:9px 14px;font-weight:750;font-size:13px;transition:transform .2s,background .2s,border-color .2s}
+    .admin-link{border-color:#cbb8a777;color:#fff;white-space:nowrap}.admin-link:hover{background:#ffffff17;transform:translateY(-2px)}
+    .hero{position:relative;z-index:1;max-width:1120px;margin:auto;padding:27px 22px 58px;animation:riseIn .75s both}
+    .eyebrow{color:#e6cdb8;font-size:11px;text-transform:uppercase;letter-spacing:.17em;font-weight:850}
+    .hero h1{font-size:clamp(30px,5vw,47px);line-height:1.08;letter-spacing:-.045em;margin:9px 0 12px}
+    .hero p{margin:0;color:#eddfd3;max-width:710px;font-size:14px}
+    .main{max-width:1120px;margin:-26px auto 0;padding:0 22px 58px;position:relative;z-index:2}
+    .card{background:rgba(255,253,250,.96);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);backdrop-filter:blur(8px)}
+    .identity{padding:21px;margin-bottom:18px;animation:riseIn .55s .08s both}
+    .section-title{margin:0 0 4px;font-size:19px;letter-spacing:-.025em;color:var(--brown-900)}
+    .muted{color:var(--muted);font-size:13px;margin:0}
+    .identity-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;margin-top:15px}
+    .field-label{display:block;font-size:12px;font-weight:800;margin:0 0 6px;color:#5b4535}
+    .field{width:100%;border:1px solid #d9c9bb;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
+    .field:focus{border-color:var(--brown-600);box-shadow:0 0 0 3px #9a705122}
+    .position-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .position-card{padding:18px;min-width:0;animation:riseIn .55s both;transition:transform .22s,box-shadow .22s}
+    .position-card:hover{transform:translateY(-3px);box-shadow:0 17px 36px rgba(67,42,26,.12)}
+    .position-head{display:flex;align-items:center;gap:10px;margin-bottom:13px}
+    .position-number{width:32px;height:32px;border-radius:10px;background:var(--brown-100);color:var(--brown-800);display:grid;place-items:center;font-size:12px;font-weight:900;flex:none}
+    .position-head h2{font-size:17px;margin:0;letter-spacing:-.02em;color:var(--brown-900)}
+    .position-hint{font-size:11px;color:var(--muted);margin:-5px 0 12px 42px}
+    .candidate-list{display:grid;gap:9px}
+    .candidate{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:12px;background:white;cursor:pointer;transition:transform .18s,border-color .18s,background .18s,box-shadow .18s}
+    .candidate:hover{border-color:#b99a7f;background:#fffaf5;transform:translateX(2px)}
+    .candidate.selected{border-color:var(--brown-600);background:#f7eee5;box-shadow:0 0 0 2px #80583d16}
+    .candidate input{margin:3px 0 0;accent-color:var(--brown-700);width:16px;height:16px;flex:none}
+    .candidate-info{min-width:0}.candidate-name{display:block;font-weight:850;font-size:14px;color:#34241a}.candidate-meta{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+    .house-tag{display:inline-flex;align-items:center;gap:6px;margin-top:6px;border-radius:100px;background:#f2eee9;color:#5a4535;padding:3px 9px;font-size:10px;font-weight:850}
+    .house-dot{width:7px;height:7px;border-radius:50%;display:inline-block}.house-blue .house-dot{background:#2873c8}.house-green .house-dot{background:#31965b}.house-yellow .house-dot{background:#e4b72c}.house-red .house-dot{background:#c94e46}
+    .empty{font-size:13px;color:#89796d;padding:13px;border-radius:10px;background:#faf7f3;border:1px dashed #ded0c4}
+    .submit-wrap{margin-top:18px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:15px;animation:riseIn .55s .3s both}
+    .submit-wrap p{margin:0;color:var(--muted);font-size:12px;max-width:590px}
+    .primary{background:linear-gradient(135deg,var(--brown-700),var(--brown-900));color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:13px;font-weight:850;box-shadow:0 7px 16px #4a2e2024;transition:transform .2s,box-shadow .2s,filter .2s}
+    .primary:hover{transform:translateY(-2px);box-shadow:0 10px 22px #4a2e2033;filter:brightness(1.08)}.primary:active{transform:translateY(0)}.primary:disabled{opacity:.48;cursor:not-allowed;box-shadow:none;transform:none}
+    .notice{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;font-size:13px;font-weight:750}.notice.show{display:block;animation:riseIn .25s both}.notice.success{background:#eaf5ed;color:var(--green)}.notice.error{background:#fff0ed;color:var(--red)}
+    .foot{text-align:center;color:#948477;font-size:11px;padding-top:25px}
+    .admin-section{display:none;padding-top:25px}.admin-section.visible{display:block}.hidden{display:none!important}
+    .admin-login{max-width:450px;margin:auto;padding:25px;animation:riseIn .45s both}.admin-login h2{margin:0 0 5px;font-size:22px;color:var(--brown-900)}.admin-login p{margin:0 0 18px;color:var(--muted);font-size:13px}.admin-login .field-row{margin:12px 0}.admin-error{font-size:12px;color:var(--red);margin-top:9px;min-height:17px}
+    .dashboard{padding:20px;animation:riseIn .45s both}.admin-header{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:16px}.admin-header h2{margin:0;font-size:22px;color:var(--brown-900)}.admin-actions{display:flex;flex-wrap:wrap;gap:8px}
+    .outline{color:#594536;border-color:#d9c9bb;background:white}.outline:hover{background:#f8f0e8;transform:translateY(-1px)}
+    .danger{border:1px solid #e8c7c0;background:#fff6f4;color:#a33640;border-radius:10px;padding:9px 12px;font-weight:800;font-size:12px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:15px}.stat{border:1px solid var(--line);border-radius:12px;background:#faf6f1;padding:14px}.stat span{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:850}.stat strong{font-size:24px;display:block;margin-top:2px;color:var(--brown-900)}
+    .admin-panel{border:1px solid var(--line);border-radius:13px;padding:17px;margin-top:14px;background:#fffdfa}.admin-panel h3{font-size:15px;margin:0 0 4px;color:var(--brown-900)}.admin-panel .help{font-size:11px;color:var(--muted);margin:0 0 12px}
+    .admin-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.admin-field{margin-top:10px}.admin-field textarea{min-height:95px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;line-height:1.55}.small{font-size:11px;color:var(--muted);margin-top:5px}.save-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:13px}.save-message{font-size:12px;color:var(--green);font-weight:800}
+    .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.result-box{border:1px solid var(--line);border-radius:11px;padding:13px;background:#fff}.result-box h4{font-size:13px;margin:0 0 10px;color:var(--brown-900)}.result-row{margin-top:9px}.result-top{display:flex;justify-content:space-between;gap:8px;font-size:12px}.result-top span:last-child{font-weight:850;white-space:nowrap}.bar-track{height:7px;background:#f0e9e2;border-radius:20px;overflow:hidden;margin-top:5px}.bar-fill{height:100%;background:linear-gradient(90deg,#b38a67,var(--brown-700));border-radius:20px;transition:width .8s ease}
+    .status{display:inline-block;border-radius:100px;padding:5px 9px;background:#eaf5ed;color:var(--green);font-size:11px;font-weight:850}.status.closed{background:#fff0ed;color:var(--red)}.admin-note{background:#f8f0e7;border:1px solid #e9d8c7;color:#73563e;padding:11px 12px;border-radius:10px;font-size:12px;margin-top:12px}.admin-footer{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.csv-link{font-size:12px;font-weight:850;color:var(--brown-700);text-decoration:none}.csv-link:hover{text-decoration:underline}
+    .demo-banner,.demo-admin-banner{display:flex;flex-direction:column;gap:4px;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:#fff1d8;border:1px solid #e3bf82;color:#68451f;font-size:12px;line-height:1.5;animation:riseIn .45s ease both}.demo-banner strong,.demo-admin-banner strong{font-size:11px;letter-spacing:.1em}.demo-banner b,.demo-admin-banner b{font-weight:900}
+    @keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes logoFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(1deg)}}
+    @media(max-width:720px){.position-grid,.admin-form-grid,.result-grid{grid-template-columns:1fr}.hero{padding:24px 18px 48px}.nav{padding:13px 18px}.main{padding:0 14px 42px}.identity-grid{grid-template-columns:1fr 1fr}.admin-header{display:block}.admin-actions{margin-top:12px}.submit-wrap{align-items:stretch;flex-direction:column}.submit-wrap .primary{width:100%}.dashboard{padding:15px}.admin-panel{padding:14px}}
+    @media(max-width:440px){.identity-grid{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:20px}.brand-logo{width:46px;height:46px}.brand-name{font-size:12px}.admin-link{padding:8px 10px;font-size:12px}.nav{gap:8px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="nav">
+      <div class="brand">
+        <img class="brand-logo" src="/school-logo.webp" alt="St. Joseph's school crest">
+        <div><div class="brand-name">ST. JOSEPH'S SR. SEC. SCHOOL</div><span class="brand-sub">RAIPUR · STUDENT COUNCIL ELECTION</span></div>
+      </div>
+      <button class="admin-link" id="adminToggle" type="button">Admin Login</button>
+    </div>
+    <div class="hero" id="hero">
+      <div class="eyebrow">School Leadership · Student Election</div>
+      <h1>Every vote shapes our school.</h1>
+      <p>Choose your school and house representatives. Enter your class, roll number and house, then select one candidate for every position.</p>
+    </div>
+  </header>
+
+  <main class="main">
+    <section id="studentArea">
+      <div class="demo-banner hidden" id="demoBanner" role="status">
+        <strong>DEMO MODE · SAMPLE DATA</strong>
+        <span>Fictional candidates are loaded for testing. Test voter details: Class <b>11-C</b> with Roll No. <b>901</b> (Blue), <b>902</b> (Green), <b>903</b> (Yellow) or <b>904</b> (Red). Replace the sample candidates and student register before the real school election.</span>
+      </div>
+      <form id="voteForm">
+        <div class="card identity">
+          <h2 class="section-title">Student details</h2>
+          <p class="muted">Enter your own details. House candidates will be shown according to the house you select.</p>
+          <div class="identity-grid">
+            <div><label class="field-label" for="studentClass">Class / Section</label><input class="field" id="studentClass" maxlength="24" placeholder="Example: 11-C" autocomplete="off" required></div>
+            <div><label class="field-label" for="rollNo">Roll Number</label><input class="field" id="rollNo" maxlength="24" placeholder="Enter roll number" autocomplete="off" required></div>
+            <div><label class="field-label" for="studentHouse">Your House</label><select class="field" id="studentHouse" required><option value="">Select your house</option><option>Blue House</option><option>Green House</option><option>Yellow House</option><option>Red House</option></select></div>
+          </div>
+        </div>
+        <div class="position-grid" id="positionGrid"></div>
+        <div class="card submit-wrap">
+          <p>One submission is allowed per class and roll number. You will vote for Head Boy, Head Girl and the four leadership roles in your own house. Your identity is used only for eligibility and duplicate-vote checks.</p>
+          <button class="primary" id="voteButton" type="submit">Submit My Vote</button>
+        </div>
+        <div id="voteNotice" class="notice" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="admin-section" id="adminArea">
+      <div class="card admin-login" id="loginCard">
+        <h2>Administrator Login</h2>
+        <p>Only authorised school administrators can manage candidates and view election insights.</p>
+        <form id="loginForm">
+          <div class="field-row"><label class="field-label" for="adminId">Admin ID</label><input class="field" id="adminId" autocomplete="username" required></div>
+          <div class="field-row"><label class="field-label" for="adminPassword">Password</label><input class="field" type="password" id="adminPassword" autocomplete="current-password" required></div>
+          <button class="primary" type="submit" style="width:100%">Sign In</button>
+          <div class="admin-error" id="loginError" role="alert"></div>
+        </form>
+        <button class="outline" id="backToVoting" type="button">Back to voting page</button>
+      </div>
+
+      <div class="card dashboard hidden" id="dashboard">
+        <div class="admin-header">
+          <div><h2>Election Admin Dashboard</h2><p class="muted">Manage nominees, voter eligibility and results.</p></div>
+          <div class="admin-actions"><button class="outline" id="refreshBtn" type="button">Refresh</button><button class="outline" id="logoutBtn" type="button">Sign Out</button></div>
+        </div>
+        <div class="demo-admin-banner hidden" id="demoAdminBanner">
+          <strong>DEMO DATA IS ACTIVE</strong>
+          <span>Sample candidates and four test voters are loaded. To switch to the real election, replace all candidate names and tick <b>Replace eligible student register</b> with the school's approved class, roll number and house list before saving.</span>
+        </div>
+        <div class="stats">
+          <div class="stat"><span>Total ballots</span><strong id="totalBallots">0</strong></div>
+          <div class="stat"><span>Eligible students</span><strong id="eligibleCount">Not set</strong></div>
+          <div class="stat"><span>Election status</span><strong id="statusText" style="font-size:15px;margin-top:8px">Closed</strong></div>
+        </div>
+
+        <div class="admin-panel">
+          <h3>1. Candidate registration</h3>
+          <p class="help">Enter one candidate per line: Student Name | Class | Roll No. | House. Use the exact house names shown in the examples.</p>
+          <form id="setupForm">
+            <div class="admin-field"><label class="field-label" for="electionTitle">Election title</label><input class="field" id="electionTitle" maxlength="80" value="St. Joseph's Sr. Sec. School Student Council Election"></div>
+            <div class="admin-form-grid">
+              <div class="admin-field"><label class="field-label" for="headBoyInput">Head Boy</label><textarea class="field" id="headBoyInput" placeholder="Student Name | Class | Roll No."></textarea><div class="small">School-wide position. House is not required.</div></div>
+              <div class="admin-field"><label class="field-label" for="headGirlInput">Head Girl</label><textarea class="field" id="headGirlInput" placeholder="Student Name | Class | Roll No."></textarea><div class="small">School-wide position. House is not required.</div></div>
+              <div class="admin-field"><label class="field-label" for="captainBoyInput">House Captain — Boys</label><textarea class="field" id="captainBoyInput" placeholder="Name | Class | Roll | Blue House&#10;Name | Class | Roll | Green House&#10;Name | Class | Roll | Yellow House&#10;Name | Class | Roll | Red House"></textarea><div class="small">Add boys nominated from Blue, Green, Yellow and Red Houses.</div></div>
+              <div class="admin-field"><label class="field-label" for="captainGirlInput">House Captain — Girls</label><textarea class="field" id="captainGirlInput" placeholder="Name | Class | Roll | Blue House&#10;Name | Class | Roll | Green House&#10;Name | Class | Roll | Yellow House&#10;Name | Class | Roll | Red House"></textarea><div class="small">Add girls nominated from all four houses.</div></div>
+              <div class="admin-field"><label class="field-label" for="viceBoyInput">House Vice-Captain — Boys</label><textarea class="field" id="viceBoyInput" placeholder="Name | Class | Roll | Blue House&#10;Name | Class | Roll | Green House&#10;Name | Class | Roll | Yellow House&#10;Name | Class | Roll | Red House"></textarea><div class="small">Add boys nominated from all four houses.</div></div>
+              <div class="admin-field"><label class="field-label" for="viceGirlInput">House Vice-Captain — Girls</label><textarea class="field" id="viceGirlInput" placeholder="Name | Class | Roll | Blue House&#10;Name | Class | Roll | Green House&#10;Name | Class | Roll | Yellow House&#10;Name | Class | Roll | Red House"></textarea><div class="small">Add girls nominated from all four houses.</div></div>
+            </div>
+            <div class="admin-field"><label class="field-label" for="replaceEligible"><input type="checkbox" id="replaceEligible" style="accent-color:#65432f;margin-right:6px"> Replace eligible student register</label><textarea class="field" id="eligibleInput" disabled placeholder="11-C | 1 | Blue House&#10;11-C | 2 | Green House&#10;11-C | 3 | Red House"></textarea><div class="small">One student per line: Class | Roll No. | House. House is optional, but adding it makes the system verify that each student votes for their assigned house. Only registered students can vote when this list is saved.</div></div>
+            <div class="save-row"><button class="primary" id="saveSetupBtn" type="submit">Save Candidates & Student List</button><span id="setupMessage" class="save-message" role="status"></span></div>
+          </form>
+          <div class="admin-note">Before opening voting, ensure every house has nominees for all four house roles. Candidate and eligible-student lists lock after the first ballot.</div>
+        </div>
+
+        <div class="admin-panel">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h3>2. Voting insights</h3><p class="help" style="margin-bottom:0">Candidate vote totals and percentages. Individual student choices are not displayed or stored with voter details.</p></div><span id="adminStatus" class="status closed">Voting closed</span></div>
+          <div class="result-grid" id="resultGrid" style="margin-top:13px"></div>
+          <div class="admin-actions" style="margin-top:14px"><button class="outline" id="toggleVotingBtn" type="button">Open Voting</button><a class="csv-link" href="/api/admin/export" id="exportLink">Download results CSV</a></div>
+        </div>
+        <div class="admin-footer">
+          <div><strong style="font-size:12px">Reset election votes</strong><div class="small">Clears vote totals and allows students to vote again. Candidate and eligible lists remain saved.</div></div>
+          <button class="danger" id="resetBtn" type="button">Reset Vote Totals</button>
+        </div>
+      </div>
+    </section>
+    <div class="foot">St. Joseph's Sr. Sec. School, Raipur · Please vote fairly and only once.</div>
+  </main>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const HOUSES = ['Blue House','Green House','Yellow House','Red House'];
+  const POSITIONS = [
+    {id:'head_boy',label:'Head Boy',input:'headBoyInput',house_required:false},
+    {id:'head_girl',label:'Head Girl',input:'headGirlInput',house_required:false},
+    {id:'house_captain_boys',label:'House Captain — Boys',input:'captainBoyInput',house_required:true},
+    {id:'house_captain_girls',label:'House Captain — Girls',input:'captainGirlInput',house_required:true},
+    {id:'house_vice_captain_boys',label:'House Vice-Captain — Boys',input:'viceBoyInput',house_required:true},
+    {id:'house_vice_captain_girls',label:'House Vice-Captain — Girls',input:'viceGirlInput',house_required:true}
+  ];
+  let publicData = null;
+  let adminData = null;
+  const api = async (url, options={}) => {
+    const response = await fetch(url,{credentials:'same-origin',...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});
+    const type = response.headers.get('content-type') || '';
+    if(!type.includes('application/json')) { if(!response.ok) throw new Error('The server could not complete that request.'); return response; }
+    const result = await response.json();
+    if(!response.ok) throw new Error(result.error || 'Something went wrong.');
+    return result;
+  };
+  const notice = (node,message,type) => {node.textContent=message;node.className=`notice show ${type}`;};
+  const clearNotice = node => {node.textContent='';node.className='notice';};
+  const houseClass = house => `house-${String(house||'').toLowerCase().split(' ')[0]}`;
+
+  function showStudent(){ $('adminArea').classList.remove('visible'); $('studentArea').classList.remove('hidden'); $('adminToggle').textContent='Admin Login'; window.scrollTo({top:0,behavior:'smooth'}); }
+  function showAdmin(){ $('studentArea').classList.add('hidden'); $('adminArea').classList.add('visible'); window.scrollTo({top:0,behavior:'smooth'}); checkAdmin(); }
+  $('adminToggle').addEventListener('click',showAdmin);
+  $('backToVoting').addEventListener('click',showStudent);
+
+  function buildPublicPositions(positions, open){
+    const host=$('positionGrid'); host.replaceChildren();
+    const selectedHouse=$('studentHouse').value;
+    let complete=positions.length===POSITIONS.length && positions.every(p=>p.house_required ? (selectedHouse && p.candidates.some(c=>c.house===selectedHouse)) : p.candidates.length>0);
+    positions.forEach((position,index)=>{
+      const box=document.createElement('section'); box.className='card position-card';box.style.animationDelay=`${Math.min(index,5)*65}ms`;
+      const head=document.createElement('div'); head.className='position-head';
+      const number=document.createElement('span'); number.className='position-number'; number.textContent=String(index+1).padStart(2,'0');
+      const title=document.createElement('h2'); title.textContent=position.label;
+      head.append(number,title); box.append(head);
+      if(position.house_required){const hint=document.createElement('div');hint.className='position-hint';hint.textContent=selectedHouse?`Candidates for ${selectedHouse}`:'Select your house above to see your nominees.';box.append(hint);}
+      const list=document.createElement('div'); list.className='candidate-list';
+      let candidates=position.candidates||[];
+      if(position.house_required){candidates=selectedHouse?candidates.filter(c=>c.house===selectedHouse):[];}
+      if(!candidates.length){const empty=document.createElement('div');empty.className='empty';empty.textContent=position.house_required&&!selectedHouse?'Choose your house in Student details to view candidates.':position.house_required?`No candidates have been added for ${selectedHouse} yet.`:'Candidates will be added by the school administrator.';list.append(empty);}
+      candidates.forEach(candidate=>{
+        const label=document.createElement('label');label.className='candidate';
+        const radio=document.createElement('input');radio.type='radio';radio.name=`vote_${position.id}`;radio.value=candidate.id;radio.required=true;radio.disabled=!open;
+        radio.addEventListener('change',()=>{list.querySelectorAll('.candidate').forEach(n=>n.classList.remove('selected'));label.classList.add('selected');});
+        const info=document.createElement('span');info.className='candidate-info';
+        const name=document.createElement('span');name.className='candidate-name';name.textContent=candidate.name;
+        const meta=document.createElement('span');meta.className='candidate-meta';meta.textContent=`Class ${candidate.class} · Roll No. ${candidate.roll_no}`;
+        info.append(name,meta);
+        if(candidate.house){const house=document.createElement('span');house.className=`house-tag ${houseClass(candidate.house)}`;const dot=document.createElement('i');dot.className='house-dot';house.append(dot,document.createTextNode(candidate.house));info.append(house);}
+        label.append(radio,info);list.append(label);
+      });
+      box.append(list);host.append(box);
+    });
+    $('studentClass').disabled=!open;$('rollNo').disabled=!open;$('studentHouse').disabled=!open;
+    $('voteButton').disabled=!open || !complete;
+    if(!open) notice($('voteNotice'),'Voting is currently closed. Please check with your school administrator.','error');
+    else if(!selectedHouse) notice($('voteNotice'),'Select your house to display the correct house candidates.','error');
+    else if(!complete) notice($('voteNotice'),'The school administrator has not added candidates for every required position in your house.','error');
+    else clearNotice($('voteNotice'));
+  }
+
+  async function loadPublic(){
+    try{publicData=await api('/api/public');document.title=publicData.title||"St. Joseph's Sr. Sec. School | Student Council Election";$('demoBanner').classList.toggle('hidden',!publicData.demo_data);buildPublicPositions(publicData.positions,publicData.open);}
+    catch(error){notice($('voteNotice'),error.message,'error');}
+  }
+  $('studentHouse').addEventListener('change',()=>{if(publicData)buildPublicPositions(publicData.positions,publicData.open);});
+
+  $('voteForm').addEventListener('submit',async event=>{
+    event.preventDefault();clearNotice($('voteNotice'));
+    const selections={};
+    for(const position of POSITIONS){const chosen=document.querySelector(`input[name="vote_${position.id}"]:checked`);if(!chosen){notice($('voteNotice'),`Please select one candidate for ${position.label}.`,'error');return;}selections[position.id]=chosen.value;}
+    const student_class=$('studentClass').value.trim();const roll_no=$('rollNo').value.trim();const student_house=$('studentHouse').value;
+    if(!student_class||!roll_no||!HOUSES.includes(student_house)){notice($('voteNotice'),'Enter your class, roll number and house first.','error');return;}
+    $('voteButton').disabled=true;
+    try{const result=await api('/api/vote',{method:'POST',body:JSON.stringify({student_class,roll_no,student_house,selections})});
+      $('voteForm').reset();buildPublicPositions(publicData.positions,publicData.open);notice($('voteNotice'),result.message,'success');
+    }catch(error){notice($('voteNotice'),error.message,'error');$('voteButton').disabled=!(publicData&&publicData.open);}
+  });
+
+  function parseCandidates(text, position){
+    return text.split(/\r?\n/).map(line=>line.trim()).filter(Boolean).map(line=>{
+      const parts=line.split('|').map(part=>part.trim());
+      if(parts.length<3 || !parts[0] || !parts[1] || !parts[2]) throw new Error(`Check this line: "${line}". Use Name | Class | Roll No.${position.house_required?' | House':''}.`);
+      const house=parts[3]||'';
+      if(position.house_required&&!HOUSES.includes(house)) throw new Error(`For ${position.label}, every candidate must have one exact house name: Blue House, Green House, Yellow House or Red House.`);
+      if(!position.house_required&&house) throw new Error(`${position.label} is a school-wide position; leave the House field blank.`);
+      return {name:parts[0],class:parts[1],roll_no:parts[2],house};
+    });
+  }
+  function fillCandidateInputs(info){
+    const byId=Object.fromEntries(info.positions.map(p=>[p.id,p]));
+    POSITIONS.forEach(position=>{
+      const candidates=byId[position.id]?.candidates||[];
+      $(position.input).value=candidates.map(c=>[c.name,c.class,c.roll_no,c.house||''].filter((v,i)=>i<3||v).join(' | ')).join('\n');
+    });
+  }
+  function renderResults(positions){
+    const host=$('resultGrid');host.replaceChildren();
+    positions.forEach(position=>{
+      const box=document.createElement('div');box.className='result-box';
+      const title=document.createElement('h4');title.textContent=position.label;box.append(title);
+      if(!position.candidates.length){const empty=document.createElement('div');empty.className='small';empty.textContent='No candidates added.';box.append(empty);}
+      position.candidates.forEach(candidate=>{
+        const row=document.createElement('div');row.className='result-row';
+        const top=document.createElement('div');top.className='result-top';
+        const name=document.createElement('span');name.textContent=`${candidate.name} (${candidate.class}, Roll ${candidate.roll_no})${candidate.house?' · '+candidate.house:''}`;
+        const votes=document.createElement('span');votes.textContent=`${candidate.votes} · ${candidate.percent}%`;
+        top.append(name,votes);
+        const track=document.createElement('div');track.className='bar-track';const fill=document.createElement('div');fill.className='bar-fill';fill.style.width=`${Math.max(0,Math.min(100,candidate.percent))}%`;track.append(fill);
+        row.append(top,track);box.append(row);
+      });
+      host.append(box);
+    });
+  }
+  async function loadAdmin(){
+    const info=await api('/api/admin/data');adminData=info;
+    $('loginCard').classList.add('hidden');$('dashboard').classList.remove('hidden');
+    $('totalBallots').textContent=info.total_ballots;
+    $('demoAdminBanner').classList.toggle('hidden',!info.demo_data);
+    $('eligibleCount').textContent=info.roster_enforced?info.eligible_count:'Not set';
+    $('statusText').textContent=info.open?'Open':'Closed';$('statusText').style.color=info.open?'#28724f':'#a33e35';
+    $('adminStatus').textContent=info.open?'Voting open':'Voting closed';$('adminStatus').className=info.open?'status':'status closed';
+    $('toggleVotingBtn').textContent=info.open?'Close Voting':'Open Voting';
+    $('electionTitle').value=info.title;fillCandidateInputs(info);
+    $('eligibleInput').value='';$('replaceEligible').checked=false;$('eligibleInput').disabled=true;
+    $('eligibleInput').placeholder=info.demo_data?'DEMO register is loaded. Replace it before the real election. Example: 11-C | 1 | Blue House':info.roster_enforced?`${info.eligible_count} eligible students are saved securely. Tick the box above to replace them.`:'Class | Roll No. | House\n11-C | 1 | Blue House\n11-C | 2 | Green House';
+    const locked=info.total_ballots>0;$('setupForm').querySelectorAll('input,textarea,button').forEach(el=>{el.disabled=locked;});
+    $('setupMessage').textContent=locked?'Candidate and eligible lists are locked because voting has started. Reset vote totals to edit.':'';
+    renderResults(info.positions);
+  }
+  async function checkAdmin(){try{await loadAdmin();}catch(_){$('dashboard').classList.add('hidden');$('loginCard').classList.remove('hidden');}}
+  $('loginForm').addEventListener('submit',async event=>{
+    event.preventDefault();$('loginError').textContent='';
+    try{await api('/api/admin/login',{method:'POST',body:JSON.stringify({admin_id:$('adminId').value.trim(),password:$('adminPassword').value})});$('adminPassword').value='';await loadAdmin();}
+    catch(error){$('loginError').textContent=error.message;}
+  });
+  $('replaceEligible').addEventListener('change',()=>{$('eligibleInput').disabled=!$('replaceEligible').checked;});
+  $('setupForm').addEventListener('submit',async event=>{
+    event.preventDefault();$('setupMessage').textContent='';$('setupMessage').style.color='';
+    try{
+      const positions=POSITIONS.map(position=>({id:position.id,candidates:parseCandidates($(position.input).value,position)}));
+      const payload={title:$('electionTitle').value,positions,replace_eligible:$('replaceEligible').checked};
+      if($('replaceEligible').checked) payload.eligible_students=$('eligibleInput').value;
+      const result=await api('/api/admin/setup',{method:'POST',body:JSON.stringify(payload)});
+      $('setupMessage').textContent=`Saved. ${result.eligible_count} eligible students registered.`;
+      await loadAdmin();await loadPublic();
+    }catch(error){$('setupMessage').textContent=error.message;$('setupMessage').style.color='#a33e35';}
+  });
+  $('toggleVotingBtn').addEventListener('click',async()=>{
+    try{await api('/api/admin/status',{method:'POST',body:JSON.stringify({open:!adminData.open})});await loadAdmin();await loadPublic();}
+    catch(error){alert(error.message);}
+  });
+  $('refreshBtn').addEventListener('click',async()=>{try{await loadAdmin();}catch(error){$('loginCard').classList.remove('hidden');$('dashboard').classList.add('hidden');}});
+  $('logoutBtn').addEventListener('click',async()=>{try{await api('/api/admin/logout',{method:'POST',body:'{}'});}finally{$('dashboard').classList.add('hidden');$('loginCard').classList.remove('hidden');showStudent();}});
+  $('resetBtn').addEventListener('click',async()=>{
+    if(!confirm('Reset all vote totals? This will allow the same students to vote again.'))return;
+    const confirmText=prompt('Type RESET to confirm.');if(confirmText!=='RESET')return;
+    try{await api('/api/admin/reset',{method:'POST',body:JSON.stringify({confirm:confirmText})});await loadAdmin();await loadPublic();}
+    catch(error){alert(error.message);}
+  });
+  loadPublic();
+</script>
+</body>
+</html>
